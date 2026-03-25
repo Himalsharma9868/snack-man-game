@@ -1,0 +1,330 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    color: white;
+    font-family: 'Press Start 2P';
+}
+
+body {
+    background-color: black;
+    height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 80vh 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+        "header header header"
+        "lboard main score"
+        "lboard main controls"
+        "lboard main level";
+    align-items: center;
+    justify-items: center;
+}
+
+header {
+    grid-area: header;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 4em;
+}
+
+.startDiv {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    background-color: rgba(0,0,0,0.6);
+}
+
+.startDiv div {
+    background-color: wheat;
+    cursor: pointer;
+    border-radius: 20px;
+    box-shadow: 4px 4px 4px black;
+    padding: 20px 30px;
+    display: flex;
+    height: 32px;
+    align-items: center;
+}
+
+.startDiv h1 {
+    text-shadow: 2px 2px 2px black;
+    font-size: 2em;
+    color: black;
+    margin-left: 10px;
+}
+.startDiv img { 
+    width: 40px;
+    height: 40px; 
+}
+
+.gameOverDiv {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    background-color: black;
+}
+
+.gameOverBox {
+    background-color: black;
+    border: 3px solid pink;
+    border-radius: 20px;
+    padding: 28px 40px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+}
+
+.gameOverBox h1 {
+    font-size: 1.5em;
+}
+
+.gameOverBox p {
+    font-size: 0.65em;
+    color: yellow;
+}
+
+.restart {
+    background-color: red;
+    color: black;
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-family: 'Press Start 2P';
+    font-size: 0.5em;
+    margin-top: 6px;
+    line-height: 1.6;
+    height: auto;
+    width: auto;
+    display: inline-block;
+    box-shadow: 2px 2px 0px red;
+}
+
+.restart:hover {
+    background-color: whitesmoke;
+    box-shadow: 2px 2px 0px red;
+}
+
+main {
+    grid-area: main;
+    display: grid;
+    grid-template-columns: repeat(10, 10%);
+    width: 80vh;
+    height: 80vh;
+    align-items: center;
+    justify-items: center;
+    position: relative;
+}
+
+.lives {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: auto;
+    display: flex;
+    align-items: center;
+    margin: 0.5em;
+}
+
+.lives li {
+    list-style: none;
+    background-color: yellow;
+    width: 2em;
+    height: 2em;
+    border-radius: 100%;
+    margin: 5px;
+}
+
+.lives ul {
+    display: flex;
+}
+
+.score {
+    grid-area: score;
+}
+
+.leaderboard {
+    grid-area: lboard;
+}
+
+.leaderboard ol {
+    margin-left: 2.5em;
+    margin-top: 1em;
+    text-align: left;
+}
+
+.leaderboard ol li {
+    font-size: 0.85em;
+    padding: 1em 0;
+}
+
+.levelDisplay {
+    grid-area: level;
+    text-align: center;
+}
+
+div {
+    height: 10%;
+    text-align: center;
+}
+
+div h1 {
+    font-size: 1.25em;
+    text-decoration: underline;
+}
+
+div p {
+    margin: 0.5em;
+    font-size: 2em;
+}
+
+#player {
+    background-color: yellow;
+    border-radius: 100%;
+    position: relative;
+    width: 85%;
+    height: 85%;
+}
+
+.enemy {
+    background-color: green;
+    border-radius: 100%;
+    height: 90%;
+    width: 90%;
+    position: relative;
+}
+
+.point {
+    border-radius: 100%;
+    background-color: white;
+}
+
+.wall {
+    background-color: blue;
+    width: 100%;
+    height: 100%;
+}
+
+.up, .down, .left, .right {
+    width: 100%;
+    height: 100%;
+    background-color: black;
+    animation: mouth 1.25s infinite steps(1, end);
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.up    { clip-path: polygon(0 0, 100% 0, 50% 50%); }
+.down  { clip-path: polygon(0 100%, 100% 100%, 50% 50%); }
+.left  { clip-path: polygon(0 0, 0 100%, 50% 50%); }
+.right { clip-path: polygon(100% 0, 100% 100%, 50% 50%); }
+
+@keyframes mouth {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+}
+
+.controls {
+    grid-area: controls;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    grid-template-areas:
+        ". upArrow ."
+        "leftArrow . rightArrow"
+        ". downArrow .";
+    width: 25vh;
+    height: 25vh;
+}
+
+button {
+    background-color: rgb(10, 10, 10);
+    color: white;
+    border: 1px solid gray;
+    border-radius: 6px;
+    font-size: 1.2em;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #333;
+}
+
+button:nth-child(1) { grid-area: leftArrow; }
+button:nth-child(2) { grid-area: upArrow; }
+button:nth-child(3) { grid-area: rightArrow; }
+button:nth-child(4) { grid-area: downArrow; }
+
+@keyframes deathAnimation {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(0.5); }
+    100% { transform: scale(0); }
+}
+
+@keyframes hitAnimation {
+    0%, 100% { background-color: yellow; transform: scale(1); }
+    50%       { background-color: red;    transform: scale(0.75); }
+}
+
+.dead {
+    animation: deathAnimation 1.5s ease-in-out forwards;
+}
+
+.hit {
+    animation: hitAnimation 1.5s ease-in-out;
+}
+
+.freezePellet {
+    border-radius: 100%;
+    background-color: skyblue;
+    width: 60%;
+    height: 60%;
+    box-shadow: 0 0 8px skyblue;
+    animation: freezePulse 0.8s infinite alternate;
+}
+
+@keyframes freezePulse {
+    from { transform: scale(0.9); box-shadow: 0 0 4px skyblue; }
+    to   { transform: scale(1.1); box-shadow: 0 0 16px skyblue; }
+}
+
+.enemy.frozen {
+    background-color: skyblue !important;
+    animation: frozenShake 0.3s infinite alternate;
+}
+
+@keyframes frozenShake {
+    from { transform: translateX(-1px); }
+    to   { transform: translateX(1px); }
+}
+
+.bonusFruit {
+    position: absolute;
+    width: 7vh;
+    height: 7vh;
+    font-size: 4.5vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fruitBounce 0.6s infinite alternate;
+    z-index: 15;
+}
+
+@keyframes fruitBounce {
+    from { transform: scale(0.9) translateY(0); }
+    to   { transform: scale(1.1) translateY(-4px); }
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AS2</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="image/icon.png" type="icon.png">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Snack Man!</h1>
+    </header>
+
+    <div class="startDiv" id="startDiv">
+        <div class="start" id="startBtn">
+            <img src="image/icon.png" alt="logo">
+            <h1>Start</h1>
+        </div>
+    </div>
+
+    <div class="gameOverDiv" id="gameOverDiv" style="display:none;">
+        <div class="gameOverBox">
+            <h1 id="gameOverTitle">Game Over!</h1>
+            <p id="gameOverMsg"></p>
+            <button class="restart" id="restartBtn">Restart?</button>
+        </div>
+    </div>
+
+    <div class="leaderboard">
+        <h1>LeaderBoard:</h1>
+        <ol id="leaderboardList"></ol>
+    </div>
+
+    <div class="levelDisplay">
+        <h1>Level:</h1>
+        <p id="levelNum">1</p>
+    </div>
+
+    <main id="main"></main>
+
+    <div class="lives" id="livesDiv">
+        <h1>Lives:</h1>
+        <ul id="livesList"></ul>
+    </div>
+
+    <div class="score">
+        <h1>Score:</h1>
+        <p id="scoreDisplay">0</p>
+    </div>
+
+    <div class="controls">
+        <button id="lbttn">&#9664;</button>
+        <button id="ubttn">&#9650;</button>
+        <button id="rbttn">&#9654;</button>
+        <button id="dbttn">&#9660;</button>
+    </div>
+
+</body>
+
+</html>
